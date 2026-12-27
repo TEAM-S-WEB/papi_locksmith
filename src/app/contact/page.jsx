@@ -1,6 +1,6 @@
 import ContactPage from "@/components/contactPage/ContactPage";
 import React from "react";
-import Bannerlink from "@/components/common/banner/link/Bannerlink";
+
 import { BASE_DATA } from "@/constants/base";
 
 function absUrl(path = "/") {
@@ -23,8 +23,6 @@ export async function generateMetadata() {
     creator: BASE_DATA.siteName,
     publisher: BASE_DATA.siteName,
     category: "Blog",
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
     bookmarks: ["/blogs"],
     verification: { google: BASE_DATA.verification_google},
     robots: {
@@ -66,7 +64,6 @@ export async function generateMetadata() {
 const page = () => {
   return (
     <div>
-      <Bannerlink text="" description="Call us now" link="tel:+17326314663" />
       <ContactPage />
     </div>
   );

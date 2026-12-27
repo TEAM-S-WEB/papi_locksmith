@@ -18,7 +18,7 @@ const AboutPage = () => {
       <p className={styles.aboutContact}>
         For inquiries, please contact us at:{" "}
         <a href={`mailto:${BASE_DATA.email}`}>{BASE_DATA.email}</a> or call{" "}
-        {/* <a href="tel:7326314663">732-631-4663</a> */}
+        
       </p>
     </div>
   );

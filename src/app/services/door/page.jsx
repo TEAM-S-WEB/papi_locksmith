@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import img from '@/images/g.jpg'
@@ -29,7 +30,6 @@ export const metadata = {
           "max-snippet": -1,
         },
     },
-    viewport: `width=device-width, initial-scale=1.0`,
     icons: {
         icon: `/favicon.ico`,
     },
@@ -51,13 +51,11 @@ export const metadata = {
         description: `Comprehensive door solutions for homes and businesses. Installation, maintenance, and upgrades for all types of doors.`,
     },
     alternates: {
-        canonical: `/services/door-service`,
+        canonical: `/services/door`,
     },
     category: `Services`,
     publisher: BASE_DATA.siteName,
     formatDetection: { telephone: false },
-    themeColor: `#000000`,
-    manifest: `/site.webmanifest`,
     bookmarks: [`/services/door-service`],
     verification: { google: `06d00a2347ddddea` },
     twitterCreator: `@YourTwitterHandle`,
@@ -107,7 +105,7 @@ const Page = () => {
                 <p>
                     Reach out today to learn more about our door services and keep your property safe and functional.
                 </p>
-                <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+                <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
             </div>
         </div>
     )

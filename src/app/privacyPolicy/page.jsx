@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/contact";
 import React from 'react';
 import styles from './privacypolicy.module.css';
 import { BASE_DATA } from '@/constants/base';
@@ -13,7 +14,7 @@ export async function generateMetadata() {
   const title = `Privacy Policy`;
   const description = `This Privacy Policy outlines how ${BASE_DATA.siteName} collects, uses, and protects your personal information when you visit our website or use our services. We are committed to ensuring your privacy and data security.`;
  
-  const canonical = absUrl("/privacy-policy");
+  const canonical = absUrl("/privacyPolicy");
 
   return {
     title,
@@ -24,8 +25,6 @@ export async function generateMetadata() {
     creator: BASE_DATA.siteName,
     publisher: BASE_DATA.siteName,
     category: "Blog",
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
     bookmarks: ["/blogs"],
     verification: { google: "06d00a2347ddddea" },
     robots: {
@@ -149,7 +148,7 @@ const PrivacyPolicy = () => {
       <p className={styles.privacyContact}>
         If you have any questions or concerns regarding this Privacy Policy or our data practices, please contact:<br /><br />
         <strong>{BASE_DATA.siteName}</strong><br />
-        Phone: <a href={`tel:${BASE_DATA.phone}`}>{BASE_DATA.phone}</a><br />
+        Phone: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a><br />
         Email: <a href={`mailto:${BASE_DATA.email}`}>{BASE_DATA.email}</a><br />
         Website: <a href={`https://${BASE_DATA.URL}`}>{`https://${BASE_DATA.URL}`}</a>
       </p>

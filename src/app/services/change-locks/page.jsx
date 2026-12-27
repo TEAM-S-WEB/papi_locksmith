@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import img from '@/images/g.jpg'
@@ -29,7 +30,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  viewport: `width=device-width, initial-scale=1.0`,
   icons: {
     icon: `/favicon.ico`,
   },
@@ -51,13 +51,11 @@ export const metadata = {
     description: `Professional lock changing solutions to enhance your security. Fast, reliable, and trusted locksmith services for homes and businesses.`,
   },
   alternates: {
-    canonical: `http://www.serviceofamerica.co/services/change-locks`,
+    canonical: `/services/change-locks`,
   },
   category: `Services`,
   publisher: BASE_DATA.siteName,
   formatDetection: { telephone: false },
-  themeColor: `#000000`,
-  manifest: `/site.webmanifest`,
   bookmarks: [`/services/change-locks`],
   verification: { google: `06d00a2347ddddea` },
   twitterCreator: `@YourTwitterHandle`,
@@ -107,7 +105,7 @@ const Page = () => {
         <p>
           Contact us today to schedule a lock change and keep your property safe and secure.
         </p>
-            <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+            <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
       </div>
     </div>
   )

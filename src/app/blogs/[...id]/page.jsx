@@ -1,19 +1,26 @@
 import React from "react";
 import styles from "./blog.module.css";
-import { MOKE_DATA } from "@/constants/BLOG.js";
+import { notFound } from "next/navigation";
+import { cache } from "react";
 import { BASE_DATA } from "@/constants/base";
 import * as blogService from "@/services/blog.service.js";
 
+const getBlog = cache(async (id) => {
+  if (!process.env.API || !id) return null;
+  const response = await blogService.getBlogById(id);
+  const blog = response?.data;
+  return blog && blog.title && blog.isPublished !== false ? blog : null;
+});
+
 export async function generateMetadata({ params }) {
-  // const blogs = await blogService.getAllBlogs();
-  // const blog = blogs.find(b => b._id === params.id);
-  const blog = await blogService.getBlogById(params.id).data;
+  const { id } = await params;
+  const blog = await getBlog(Array.isArray(id) ? id.join("/") : id);
 
   if (!blog) {
     return {
       title: `Blog Post Not Found | ${BASE_DATA.siteName}`,
       description: "This blog post could not be found.",
-      robots: "index, nofollow",
+      robots: "noindex, follow",
     };
   }
 
@@ -35,18 +42,15 @@ export async function generateMetadata({ params }) {
         "max-snippet": -1,
       },
     },
-    viewport: "width=device-width, initial-scale=1.0",
     icons: {
       icon: "/favicon.ico",
     },
     alternates: {
-      canonical: `${BASE_DATA.URL}/blog/${blog._id}`,
+      canonical: `${BASE_DATA.URL}/blogs/${blog._id}`,
     },
     category: blog.category,
     publisher: BASE_DATA.siteName,
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
-    bookmarks: [`${BASE_DATA.URL}/blog/${blog._id}`],
+    bookmarks: [`${BASE_DATA.URL}/blogs/${blog._id}`],
     openGraph: {
       title: `${blog.title} | ${BASE_DATA.siteName}`,
       description:
@@ -85,7 +89,9 @@ export async function generateMetadata({ params }) {
 
 const page = async ({ params }) => {
   const { id } = await params;
-  const blog = await blogService.getBlogById(id);
+  const article = await getBlog(Array.isArray(id) ? id.join("/") : id);
+  if (!article) notFound();
+  const blog = { data: article };
 
   return (
     <div className={styles.blogContainer}>
@@ -112,7 +118,7 @@ const page = async ({ params }) => {
         {blog.data.date && (
           <p>
             <strong>Date:</strong>{" "}
-            {new Date(blog.data.date).toLocaleDateString("he-IL")}
+            {new Date(blog.data.date).toLocaleDateString("en-US")}
           </p>
         )}
       </div>
@@ -132,12 +138,7 @@ const page = async ({ params }) => {
         </p>
       </div>
 
-      <div className={styles.blogStatus}>
-        <p>
-          <strong>Status:</strong>{" "}
-          {blog.data.isPublished ? "Published" : "Draft"}
-        </p>
-      </div>
+
     </div>
   );
 };

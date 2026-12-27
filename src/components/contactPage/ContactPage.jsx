@@ -1,64 +1,43 @@
 "use client";
+import { useState } from "react";
+import { SendingDetails } from "@/services/contact.service";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/guides";
+import styles from "./contactpage.module.css";
 
-import React, { useRef, useState } from 'react'
-import { SendingDetails } from '@/services/contact.service';
-import styles from './contactpage.module.css'
-
-const ContactPage = () => {
-
- const [isLoading, setIsLoading] = useState(false);
-  const [textButton, setTextButton] = useState("send");
-
-  const NameRef = useRef();
-  const PhoneRef = useRef();
-  const EmailRef = useRef();
-  const MessageRef = useRef();
- 
-
-   const hundelSubmit = async (e) => {
+export default function ContactPage(){
+  const [status,setStatus]=useState("idle");
+  const [message,setMessage]=useState("");
+  async function handleSubmit(e){
     e.preventDefault();
-    const data = {
-      name: NameRef.current.value,
-      phone: PhoneRef.current.value,
-      email: EmailRef.current.value,
-      subject: "contact",
-      message: MessageRef.current.value
+    if(status==="sending")return;
+    const form=e.currentTarget;
+    const values=new FormData(form);
+    const data={
+      name: String(values.get("name")||"").trim(),
+      phone: String(values.get("phone")||"").trim(),
+      email: String(values.get("email")||"").trim(),
+      subject:"contact",
+      message: `Service: ${values.get("service")}\nZIP: ${values.get("zip")}\n${String(values.get("message")||"").trim()}`,
     };
-    setIsLoading(true);
-    const res = await SendingDetails(data);
-    if (res) {
-      setIsLoading(false);
-      setTextButton("We will get back to you soon");
+    setStatus("sending");setMessage("");
+    try{
+      const result=await SendingDetails(data);
+      if(!result || result.success===false || result.error)throw new Error("Unsuccessful response");
+      form.reset();setStatus("success");setMessage("Your request has been submitted. Thank you for contacting Papi Locksmith.");
+    }catch{
+      setStatus("error");setMessage("We couldn’t send your message. Your details are still here. Please try again or call us.");
     }
-    NameRef.current.value = "";
-    PhoneRef.current.value = "";
-    EmailRef.current.value = "";
-    MessageRef.current.value = "";
-    
-  };
-
-
-  return (
-    <div className={styles.container}>
-        <h1 className={styles.heading}>Contact Us</h1>
-        <p className={styles.description}>We'd love to hear from you!</p>
-        <form onSubmit={hundelSubmit} className={styles.form}>
-            <label className={styles.label} htmlFor="name">Name:</label>
-            <input className={styles.input} ref={NameRef} type="text" id="name" name="name" required />
-
-            <label className={styles.label} htmlFor="phone">Phone:</label>
-            <input className={styles.input} ref={PhoneRef} type="tel" id="phone" name="phone" required />
-
-            <label className={styles.label} htmlFor="email">Email:</label>
-            <input className={styles.input} ref={EmailRef} type="email" id="email" name="email" required />
-
-            <label className={styles.label} htmlFor="message">Message:</label>
-            <textarea className={styles.textarea} ref={MessageRef} id="message" name="message" required></textarea>
-
-            <button className={styles.button} type="submit">{textButton}</button>
-        </form>
-    </div>
-  )
+  }
+  return <main className={styles.container}>
+    <div className={styles.intro}><p className={styles.eyebrow}>Contact Papi Locksmith</p><h1 className={styles.heading}>Tell us what you need.</h1><p className={styles.description}>Request a quote for a lock, door or security upgrade. For an urgent request, call <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.</p></div>
+    <form className={styles.form} onSubmit={handleSubmit} aria-busy={status==="sending"}>
+      <div className={styles.field}><label className={styles.label} htmlFor="name">Full name</label><input className={styles.input} id="name" name="name" autoComplete="name" required maxLength={120}/></div>
+      <div className={styles.field}><label className={styles.label} htmlFor="phone">Phone number</label><input className={styles.input} id="phone" name="phone" type="tel" autoComplete="tel" required maxLength={30}/></div>
+      <div className={styles.field}><label className={styles.label} htmlFor="email">Email</label><input className={styles.input} id="email" name="email" type="email" autoComplete="email" required maxLength={254}/></div>
+      <div className={styles.field}><label className={styles.label} htmlFor="zip">ZIP code</label><input className={styles.input} id="zip" name="zip" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" maxLength={5} required/></div>
+      <div className={styles.fieldFull}><label className={styles.label} htmlFor="service">Service needed</label><select id="service" name="service" className={styles.input} required defaultValue=""><option value="" disabled>Select a service</option><option>Emergency locksmith</option><option>Lock change or rekeying</option><option>Smart or keypad lock</option><option>Magnetic or electric lock</option><option>Door repair or supply</option><option>Other</option></select></div>
+      <div className={styles.fieldFull}><label className={styles.label} htmlFor="message">Project details</label><textarea className={styles.textarea} id="message" name="message" placeholder="Tell us about the door, lock or product model, and whether this is urgent." required maxLength={3000}/></div>
+      <div className={styles.fieldFull}><button className={styles.button} disabled={status==="sending"} type="submit">{status==="sending"?"Sending…":"Send quote request"}</button><p role="status" className={status==="error"?styles.error:styles.success}>{message}</p><p className={styles.privacy}>By submitting you are asking Papi Locksmith to contact you about this request. <a href="/privacyPolicy">Privacy policy</a>.</p></div>
+    </form>
+  </main>;
 }
-
-export default ContactPage

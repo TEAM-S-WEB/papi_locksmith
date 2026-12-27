@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import img from '@/images/g.jpg'
@@ -26,7 +27,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  viewport: `width=device-width, initial-scale=1.0`,
   icons: {
     icon: `/favicon.ico`,
   },
@@ -53,8 +53,6 @@ export const metadata = {
   category: `Services`,
   publisher: BASE_DATA.siteName,
   formatDetection: { telephone: false },
-  themeColor: `#000000`,
-  manifest: `/site.webmanifest`,
   bookmarks: [`/services/door-repair`],
   verification: { google: BASE_DATA.verification_google },
   twitterCreator: `@YourTwitterHandle`,
@@ -104,7 +102,7 @@ const Page = () => {
         <p>
           Contact us today to schedule your door repair and ensure your property remains secure and functional.
         </p>
-        <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+        <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
       </div>
     </div>
   )

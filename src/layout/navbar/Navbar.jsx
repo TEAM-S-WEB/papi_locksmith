@@ -1,53 +1,32 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react'
-import styles from './navbar.module.css'
-import Image from 'next/image'
-import logo from '@/images/logo.png'
-import Bannerlink from '@/components/common/banner/link/Bannerlink'
+import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import logo from "@/images/logo_black.png";
+import { usePathname } from "next/navigation";
+import { FiMenu, FiX, FiPhone } from "react-icons/fi";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/guides";
+import styles from "./navbar.module.css";
 
-const Navbar = () => {
-    const [menuOpen, setMenuOpen] = useState(false)
+const links = [
+  ["Home", "/"], ["Services", "/services"], ["Door Company Guide", "/door-company-guide"],
+  ["Home Depot Prices", "/home-depot-prices"], ["Blog", "/blogs"], ["Contact", "/contact"],
+];
 
-    const handleHamburgerClick = () => {
-        setMenuOpen((prev) => !prev)
-    }
-
-    return (
-        <>
-        <div className={styles.navbar}>
-            <a href="/" className={styles.navbarLogo}>
-            <Image
-                src={logo}
-                alt="logo-site"
-                width={125}
-                height={145}
-                />
-            </a>
-            <div
-                className={styles.hamburger}
-                onClick={handleHamburgerClick}
-                aria-label="Toggle navigation"
-                tabIndex={0}
-                role="button"
-                >
-                <div className={styles.hamburgerBar}></div>
-                <div className={styles.hamburgerBar}></div>
-                <div className={styles.hamburgerBar}></div>
-            </div>
-            <div
-                className={`${styles.navLinks} ${menuOpen ? styles.showNavLinks : ''}`}
-                >
-                <a href="/" className={styles.navLink}>Home</a>
-                <a href="/about" className={styles.navLink}>About</a>
-                <a href="/blogs" className={styles.navLink}>Blogs</a>
-                <a href="/services" className={styles.navLink}>Services</a>
-                <a href="/contact" className={styles.navLink}>Contact</a>
-            </div>
-        </div>
-            <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
-                </>
-    )
+export default function Navbar() {
+  const [open,setOpen]=useState(false);
+  const path=usePathname();
+  const isActive=(href)=>href==="/"?path===href:path===href||path?.startsWith(href+"/");
+  return <header className={styles.header}>
+    <div className={styles.top}><div className={styles.topInner}><span>Locksmith & access control · NY / NJ</span><a href={PHONE_HREF}><FiPhone aria-hidden="true"/> {PHONE_DISPLAY}</a></div></div>
+    <div className={styles.navbar}>
+      <Link href="/" aria-label="Papi Locksmith home" className={styles.brand} onClick={()=>setOpen(false)}><Image src={logo} alt="Papi Locksmith" className={styles.brandImage} sizes="(max-width: 400px) 96px, 116px" priority/></Link>
+      <button type="button" className={styles.hamburger} onClick={()=>setOpen(v=>!v)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation">{open?<FiX/>:<FiMenu/>}</button>
+      <nav id="site-navigation" aria-label="Main navigation" className={`${styles.navLinks} ${open?styles.showNavLinks:""}`} onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
+        {links.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} aria-current={isActive(href)?"page":undefined} className={`${styles.navLink} ${isActive(href)?styles.active:""}`}>{label}</Link>)}
+      </nav>
+      <Link href="/contact" className={styles.quote} onClick={()=>setOpen(false)}>Get a quote</Link>
+    </div>
+  </header>;
 }
-
-export default Navbar

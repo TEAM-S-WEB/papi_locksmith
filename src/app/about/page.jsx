@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import AboutPage from "@/components/aboutPage/AboutPage";
 import Bannerlink from "@/components/common/banner/link/Bannerlink";
 import React from "react";
@@ -57,7 +58,7 @@ export async function generateMetadata() {
 const page = () => {
   return (
     <div>
-      <Bannerlink text="" description="Call us now" link="tel:+17326314663" />
+      <Bannerlink text="" description="Call us now" link={PHONE_HREF} />
       <AboutPage />
     </div>
   );
