@@ -19,14 +19,14 @@ export default function DoorGuide() {
   return <main id="main-content" className={styles.shell}>
     <JsonLd data={breadcrumbSchema("Door company guide", path)}/>
     <JsonLd data={faqSchema(guideFaq)}/>
-    <JsonLd data={{ "@context":"https://schema.org", "@type":"Article", headline:title, description, datePublished:"2026-12-26", dateModified:"2026-12-26", author:{ "@type":"Organization",name:"Papi Locksmith",url:SITE_URL }, publisher:{ "@type":"Organization",name:"Papi Locksmith",url:SITE_URL }, mainEntityOfPage:SITE_URL+path, about:[{ "@type":"Thing", name:"Door supply and repair" },{ "@type":"Place", name:"New Jersey" }, { "@type":"Place", name:"New York" }, { "@type":"City",name:"Philadelphia" }] }}/>
+    <JsonLd data={{ "@context":"https://schema.org", "@type":"Article", headline:title, description, datePublished:"2026-12-26", dateModified:"2026-12-27", author:{ "@type":"Organization",name:"Papi Locksmith",url:SITE_URL }, publisher:{ "@type":"Organization",name:"Papi Locksmith",url:SITE_URL }, mainEntityOfPage:SITE_URL+path, about:[{ "@type":"Thing", name:"Door supply and repair" },{ "@type":"Place", name:"New Jersey" }, { "@type":"Place", name:"New York" }, { "@type":"City",name:"Philadelphia" }] }}/>
     <div className={styles.wrap}>
       <Breadcrumb current="Door company guide"/>
       <header className={styles.pageIntro}>
         <p className={styles.eyebrow}>Papi Locksmith · Regional buyer’s guide</p>
         <h1 className={styles.pageTitle}>{title}</h1>
         <p className={styles.lead}>Need a new entry door, a sliding patio door repair or garage door service? Start with our recommended providers, then compare additional companies and suppliers that fit your project.</p>
-        <p className={styles.updated}>Published {UPDATED} · By Papi Locksmith</p>
+        <p className={styles.updated}>Published {UPDATED} · Updated December 27, 2026 · By Papi Locksmith</p>
         <div className={styles.disclosure}><strong>About our recommendations:</strong> Our featured selections reflect Papi Locksmith’s own market survey and working relationships. We work with the featured providers; Brenton is also part of our wider business interests. This is our editorial shortlist, not independent customer ratings or a claim that other companies perform worse. Service details are based on provider websites; verify current availability and credentials directly.</div>
       </header>
       <section className={styles.section}>

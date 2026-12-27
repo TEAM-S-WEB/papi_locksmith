@@ -1,9 +1,11 @@
+import { PHONE_DISPLAY } from "./contact";
+
 export const BASE_DATA = {
   siteName: "Papi Locksmith",
   altSiteName: "PAPI - 24/7 Locksmith Services",
   URL: "https://www.papilocksmith.com",
   email: "lad8doors@gmail.com",
-  phone: "+1 (646) 820-8780",
+  phone: `+1 ${PHONE_DISPLAY}`,
   address: "123 Main Street, New York, NY 10001",
   city: "New York",
   defaultLanguage: "en-US",

@@ -1,6 +1,5 @@
 export const SITE_URL = "https://www.papilocksmith.com";
-export const PHONE_DISPLAY = "(732) 631-4663";
-export const PHONE_HREF = "tel:+17326314663";
+export { PHONE_DISPLAY, PHONE_HREF } from "./contact";
 export const UPDATED = "December 26, 2026";
 
 export const recommended = [
@@ -57,6 +56,30 @@ export const alternatives = [
     category: "Door and hardware retail",
     description: "Offers exterior door products and installation through independent installers. Useful for comparing product specifications and material prices.",
     url: "https://www.lowes.com/l/install/exterior-door",
+  },
+  {
+    name: "A1 Garage Door Service", area: "South Jersey (Moorestown area)",
+    category: "Garage door service network",
+    description: "Offers garage door repairs, opener service and new door installation. Its Moorestown location is another option for customers in South Jersey; confirm ZIP coverage.",
+    url: "https://a1garage.com/areas-served/moorestown-nj-garage-door-repair-installation-near-you/",
+  },
+  {
+    name: "Clopay", area: "NJ · NY · PA (independent dealers)",
+    category: "Garage door manufacturer & dealer network",
+    description: "Garage door manufacturer with independent dealers offering installation and service. Use its locator to find a dealer and compare door models, parts and labor warranties.",
+    url: "https://www.clopaydoor.com/where-to-buy",
+  },
+  {
+    name: "Pella Windows & Doors", area: "NJ · NY · Greater Philadelphia",
+    category: "Entry & patio door replacement",
+    description: "A window and door brand with regional showrooms for comparing entry and patio doors, including sliding styles. Ask about replacement options and installation availability.",
+    url: "https://www.pella.com/locations/philadelphia/showrooms/",
+  },
+  {
+    name: "Renewal by Andersen", area: "Greater Philadelphia · NJ / NY metro",
+    category: "Replacement windows & doors",
+    description: "A replacement-window and door provider with regional locations. Consider it for a patio door replacement estimate, and confirm the local branch and installation scope.",
+    url: "https://www.renewalbyandersen.com/locations/greater-philadelphia-pa",
   },
 ];
 

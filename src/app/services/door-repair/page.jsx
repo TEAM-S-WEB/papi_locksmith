@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import img from '@/images/g.jpg'
@@ -101,7 +102,7 @@ const Page = () => {
         <p>
           Contact us today to schedule your door repair and ensure your property remains secure and functional.
         </p>
-        <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+        <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
       </div>
     </div>
   )

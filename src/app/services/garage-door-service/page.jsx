@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import styles from '../globalservicepages.module.css'
@@ -104,7 +105,7 @@ const Page = () => {
                 <p>
                     Contact us today to schedule your garage door service and keep your property safe and accessible.
                 </p>
-                   <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+                   <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
             </div>
         </div>
     )

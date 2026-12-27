@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/contact";
 import React from 'react';
 import styles from './privacypolicy.module.css';
 import { BASE_DATA } from '@/constants/base';
@@ -147,7 +148,7 @@ const PrivacyPolicy = () => {
       <p className={styles.privacyContact}>
         If you have any questions or concerns regarding this Privacy Policy or our data practices, please contact:<br /><br />
         <strong>{BASE_DATA.siteName}</strong><br />
-        Phone: <a href={`tel:${BASE_DATA.phone}`}>{BASE_DATA.phone}</a><br />
+        Phone: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a><br />
         Email: <a href={`mailto:${BASE_DATA.email}`}>{BASE_DATA.email}</a><br />
         Website: <a href={`https://${BASE_DATA.URL}`}>{`https://${BASE_DATA.URL}`}</a>
       </p>

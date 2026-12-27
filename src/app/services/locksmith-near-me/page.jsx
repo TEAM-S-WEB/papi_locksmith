@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import styles from '../globalservicepages.module.css'
@@ -126,7 +127,7 @@ const Page = () => {
 </div>
             <div className={styles.callToAction}>
                
-                   <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+                   <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
             </div>
         </div>
     )

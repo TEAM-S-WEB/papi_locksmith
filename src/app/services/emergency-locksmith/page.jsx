@@ -1,3 +1,4 @@
+import { PHONE_HREF } from "@/constants/contact";
 import React from 'react'
 import Image from 'next/image'
 import styles from '../globalservicepages.module.css'
@@ -104,7 +105,7 @@ const Page = () => {
         <p>
           Call us now for rapid emergency locksmith service and peace of mind when you need it most.
         </p>
-           <Bannerlink text="" description="Call us now" link="tel:+17326314663"/>
+           <Bannerlink text="" description="Call us now" link={PHONE_HREF}/>
       </div>
     </div>
   )
