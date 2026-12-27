@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/images/logo_black.png";
 import { usePathname } from "next/navigation";
-import { FiKey, FiMenu, FiX, FiPhone } from "react-icons/fi";
+import { FiMenu, FiX, FiPhone } from "react-icons/fi";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/constants/guides";
 import styles from "./navbar.module.css";
 
@@ -19,7 +21,7 @@ export default function Navbar() {
   return <header className={styles.header}>
     <div className={styles.top}><div className={styles.topInner}><span>Locksmith & access control · NY / NJ</span><a href={PHONE_HREF}><FiPhone aria-hidden="true"/> {PHONE_DISPLAY}</a></div></div>
     <div className={styles.navbar}>
-      <Link href="/" aria-label="Papi Locksmith home" className={styles.brand} onClick={()=>setOpen(false)}><span className={styles.brandIcon}><FiKey aria-hidden="true"/></span><span><strong>PAPI</strong><small>LOCKSMITH</small></span></Link>
+      <Link href="/" aria-label="Papi Locksmith home" className={styles.brand} onClick={()=>setOpen(false)}><Image src={logo} alt="Papi Locksmith" className={styles.brandImage} sizes="(max-width: 400px) 114px, 134px" priority/></Link>
       <button type="button" className={styles.hamburger} onClick={()=>setOpen(v=>!v)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation">{open?<FiX/>:<FiMenu/>}</button>
       <nav id="site-navigation" aria-label="Main navigation" className={`${styles.navLinks} ${open?styles.showNavLinks:""}`} onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
         {links.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} aria-current={isActive(href)?"page":undefined} className={`${styles.navLink} ${isActive(href)?styles.active:""}`}>{label}</Link>)}
