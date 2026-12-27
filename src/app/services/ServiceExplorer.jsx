@@ -6,6 +6,13 @@ import { FiSearch, FiArrowRight, FiX, FiHome, FiKey, FiLock, FiSmartphone, FiZap
 import { serviceCatalog, serviceCategories, quoteUrl } from "@/constants/serviceCatalog";
 import styles from "./service.module.css";
 
+const catalogGroups = [
+  {title:"Emergency lockouts",ids:["home-lockout","car-lockout","business-lockout"]},
+  {title:"Home locks & keyless entry",ids:["rekey","deadbolt","smart-lock"]},
+  {title:"Commercial access & security",ids:["electric-strike","magnetic-lock","camera"]},
+  {title:"Door & garage services",ids:["door-repair","sliding-door","garage-door"]},
+];
+
 const icons = {home:FiHome,car:FiTruck,key:FiKey,lock:FiLock,smart:FiSmartphone,bolt:FiZap,shield:FiShield,door:FiLogIn,garage:FiGrid,business:FiBriefcase,camera:FiCamera};
 
 export function QuickQuote(){
@@ -38,20 +45,24 @@ export function ServiceExplorer({priceNote}){
     const haystack=[s.title,s.desc,s.search,s.scope].join(" ").toLowerCase();
     return group&&words.every(w=>haystack.includes(w));
   });
+  const groups=catalogGroups.map(g=>({...g,items:g.ids.map(id=>filtered.find(s=>s.id===id)).filter(Boolean)})).filter(g=>g.items.length);
   return <section className={styles.section} id="service-prices" aria-labelledby="prices-heading">
-    <div className={styles.sectionHeader}><div><p className={styles.sectionLabel}>Services & pricing</p><h2 id="prices-heading">Find the right service.</h2><p>Browse straightforward labor and assessment estimates — all shown examples are under $250.</p></div><a href="/home-depot-prices" className={styles.inlineLink}>Compare hardware prices <FiArrowRight aria-hidden="true"/></a></div>
+    <div className={styles.sectionHeader}><div><h2 id="prices-heading">Services & pricing</h2><p>Explore 12 straightforward service estimates, each under $250.</p></div><a href="/home-depot-prices" className={styles.inlineLink}>Compare hardware prices <FiArrowRight aria-hidden="true"/></a></div>
     <div className={styles.controls}>
       <div className={styles.filters} role="group" aria-label="Filter services">{serviceCategories.map(c=><button type="button" key={c.id} aria-pressed={category===c.id} className={category===c.id?styles.activeFilter:styles.filter} onClick={()=>setCategory(c.id)}>{c.label}</button>)}</div>
       <div className={styles.search}><FiSearch aria-hidden="true"/><input aria-label="Search services" type="search" placeholder="Search locks, keys, doors…" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" aria-label="Clear search" onClick={()=>setQuery("")}><FiX aria-hidden="true"/></button>}</div>
     </div>
-    <p className={styles.count} role="status">{filtered.length} {filtered.length===1?"service":"services"} shown</p>
     <p className={styles.priceNote}>* {priceNote}</p>
-    <div className={styles.cards}>
-      {filtered.map(s=>{const Icon=icons[s.icon];return <article className={styles.card} key={s.id}>
-        <div className={styles.cardTop}><span className={styles.icon}><Icon aria-hidden="true"/></span><div className={styles.price}><small>Est. from</small><strong>${s.price}</strong></div></div>
-        <h3><Link href={s.href}>{s.title}</Link></h3><p className={styles.scope}>{s.scope}</p><p className={styles.cardDesc}>{s.desc}</p>
-        <div className={styles.cardActions}><Link href={s.href} className={styles.detailsLink}>Details <FiArrowRight aria-hidden="true"/></Link><Link href={quoteUrl(s)} className={styles.cardQuote}>Get a quote</Link></div>
-      </article>})}
+    <p className={styles.count} role="status">{filtered.length} {filtered.length===1?"service":"services"} shown</p>
+    <div className={styles.groupGrid} data-single={groups.length===1}>
+      {groups.map(group=><section className={styles.serviceGroup} key={group.title} aria-label={group.title}>
+        <h3 className={styles.groupHeading}>{group.title}</h3>
+        <div className={styles.groupRows}>{group.items.map(s=>{const Icon=icons[s.icon];return <article className={styles.serviceRow} key={s.id}>
+          <span className={styles.icon}><Icon aria-hidden="true"/></span>
+          <div className={styles.serviceCopy}><h4><Link href={s.href}>{s.title} <FiArrowRight aria-hidden="true"/></Link></h4><p className={styles.scope}>{s.scope}</p><p className={styles.cardDesc}>{s.desc}</p></div>
+          <div className={styles.serviceAction}><div className={styles.price}><small>Est. from</small><strong>${s.price}</strong></div><Link href={quoteUrl(s)} className={styles.cardQuote}>Get a quote</Link></div>
+        </article>})}</div>
+      </section>)}
     </div>
     {filtered.length===0&&<div className={styles.empty}><p>No services match your search.</p><button type="button" className={styles.darkButton} onClick={()=>{setQuery("");setCategory("all");}}>Show all services</button></div>}
   </section>;

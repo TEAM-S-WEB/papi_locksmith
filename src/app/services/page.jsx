@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiArrowDown, FiPhone, FiMapPin, FiCheckCircle, FiShield, FiShoppingBag, FiBookOpen, FiClock } from "react-icons/fi";
+import { FiArrowRight, FiArrowDown, FiPhone, FiMapPin, FiShoppingBag, FiBookOpen, FiClock } from "react-icons/fi";
 import keyPhoto from "@/images/f.jpg";
 import smartPhoto from "@/images/d.jpg";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/components/editorial/Editorial";
@@ -44,11 +44,10 @@ export default function ServicesPage(){
         <div className={styles.heroVisual}><Image src={keyPhoto} alt="Hand holding house keys in front of an entry door" fill priority sizes="(max-width: 760px) 100vw, 46vw"/><div className={styles.heroPrice}><span>Basic service estimates</span><strong>$89–$249</strong><small>Labor or assessment examples*</small></div></div>
       </section>
       <QuickQuote/>
-      <div className={styles.assurance}><span><FiCheckCircle aria-hidden="true"/> Compare scope before booking</span><span><FiShield aria-hidden="true"/> Residential & commercial</span><span><FiMapPin aria-hidden="true"/> Confirm service by ZIP</span></div>
       <ServiceExplorer priceNote={priceNote}/>
       <section className={styles.feature} aria-labelledby="smart-heading">
         <div className={styles.featureImage}><Image src={smartPhoto} alt="Electronic keyless entry lock installed on a wood door" fill sizes="(max-width:760px) 100vw, 40vw"/></div>
-        <div className={styles.featureCopy}><p className={styles.sectionLabel}>Security upgrades</p><h2 id="smart-heading">Go keyless.<br/>Stay in control.</h2><p>From a keypad lock for your front door to a magnetic lock or electric strike for commercial access, compare the right technology for your door before buying hardware.</p><div className={styles.featureOptions}><span><strong>$179</strong> Smart lock labor estimate</span><span><strong>$199</strong> Electric strike assessment</span><span><strong>$249</strong> Magnetic lock assessment</span></div><Link href="/services/access-control" className={styles.darkButton}>Explore access control <FiArrowRight aria-hidden="true"/></Link></div>
+        <div className={styles.featureCopy}><h2 id="smart-heading">Smart & electric locks</h2><p>From a keypad lock for your front door to a magnetic lock or electric strike for commercial access, compare the right technology for your door before buying hardware.</p><Link href="/services/access-control" className={styles.darkButton}>Explore access control <FiArrowRight aria-hidden="true"/></Link></div>
       </section>
       <section className={styles.section} aria-labelledby="resources">
         <div className={styles.sectionHeader}><div><h2 id="resources">Make an informed decision.</h2><p>Buying hardware or planning a larger door project? Use these resources before you commit.</p></div></div>
@@ -60,8 +59,8 @@ export default function ServicesPage(){
         <div className={styles.areaGrid}>{areas.map(a=><article className={styles.areaCard} key={a.name}><FiMapPin aria-hidden="true"/><div><h3>{a.name}</h3><p>{a.desc}</p></div></article>)}</div>
       </section>
       <section className={styles.faqSection} aria-labelledby="faq-heading">
-        <div className={styles.faqIntro}><p className={styles.sectionLabel}>Ask Papi Locksmith</p><h2 id="faq-heading">Good questions.<br/>Clear answers.</h2><p>Everything to know before requesting a locksmith or door security quote.</p><a href={PHONE_HREF} className={styles.darkButton}><FiPhone aria-hidden="true"/> Talk to us</a></div>
-        <div className={styles.faqList}>{serviceFaq.map(({q,a},i)=><details key={q} open={i===0?true:undefined}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
+        <div className={styles.faqIntro}><h2 id="faq-heading">Frequently asked questions</h2><p>Everything to know before requesting a locksmith or door security quote.</p><a href={PHONE_HREF} className={styles.darkButton}><FiPhone aria-hidden="true"/> Talk to us</a></div>
+        <div className={styles.faqList}>{serviceFaq.map(({q,a})=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div>
       </section>
       <section className={styles.bottomCta}><div><h2>Ready to secure your door?</h2><p>Tell us your location, what you need and how urgently. Get a quote before you commit.</p></div><div className={styles.heroActions}><Link href="/contact" className={styles.limeButton}>Request a quote <FiArrowRight aria-hidden="true"/></Link><a href={PHONE_HREF} className={styles.heroLink}><FiPhone aria-hidden="true"/> {PHONE_DISPLAY}</a></div></section>
     </div>
