@@ -56,10 +56,11 @@ export default function Home() {
         <p className={styles.note}>Offers and availability must be confirmed before booking; no fixed discount or installation price is advertised.</p>
       </section>
       <section className={styles.section}>
-        <SectionHeading eyebrow="Our services" title="What can we help you with?"/>
+        <SectionHeading eyebrow="Our services" title="What can we help you with?" text="Explore our service catalog and basic labor or assessment estimates before requesting a quote."/>
         <div className={styles.grid4}>{services.map(({ title, body, href, Icon }) => <article key={title} className={styles.card}>
           <span className={styles.cardIcon}><Icon aria-hidden="true"/></span><h3>{title}</h3><p>{body}</p><Link className={styles.textLink} href={href}>Learn more <FiArrowRight aria-hidden="true"/></Link>
         </article>)}</div>
+        <div className={styles.actions}><ButtonLink href="/services#service-prices" secondary>See all services & pricing estimates</ButtonLink></div>
       </section>
       <section className={styles.section}>
         <div className={styles.featureSplit}>
