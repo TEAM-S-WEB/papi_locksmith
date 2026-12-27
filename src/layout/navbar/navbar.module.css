@@ -3,8 +3,8 @@
 .topInner{max-width:1180px;width:calc(100% - 64px);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:8px 0;gap:15px}
 .topInner a{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
 .navbar{max-width:1180px;width:calc(100% - 64px);margin:auto;min-height:79px;display:flex;align-items:center;gap:24px;justify-content:space-between;position:relative}
-.brand{display:block;position:relative;flex-shrink:0;width:100px;height:96px;overflow:hidden}
-.brandImage{position:absolute;top:50%;left:50%;width:134px;height:auto;max-width:none;transform:translate(-50%,-50%);display:block}
+.brand{display:block;position:relative;flex-shrink:0;width:100px;height:104px;overflow:hidden}
+.brandImage{position:absolute;top:calc(50% + 5px);left:50%;width:116px;height:auto;max-width:none;transform:translate(-50%,-50%);display:block}
 .navLinks{display:flex;align-items:center;gap:4px}
 .navLink{font-size:.84rem;font-weight:600;padding:11px 10px;border-radius:5px;white-space:nowrap}
 .navLink:hover,.active{color:#0c624a;background:#eef4ed}
@@ -13,4 +13,4 @@
 .hamburger{display:none;background:transparent;color:#17382c;border:1px solid #c1d1c5;border-radius:6px;width:44px;height:44px;font-size:1.35rem;align-items:center;justify-content:center;cursor:pointer}
 @media(max-width:1050px){.navbar,.topInner{width:calc(100% - 36px)}.navbar{gap:14px}.navLink{padding:8px 6px;font-size:.78rem}}
 @media(max-width:850px){.navbar{min-height:70px;justify-content:initial}.hamburger{display:flex;order:3}.brand{margin-right:auto}.navLinks{display:none;position:absolute;left:-18px;right:-18px;top:100%;background:white;box-shadow:0 12px 24px #123b3022;border-top:1px solid #dce4dd;padding:12px 18px 20px;flex-direction:column;align-items:stretch;gap:4px}.navLinks.showNavLinks{display:flex}.navLink{font-size:1rem;padding:12px}.quote{padding:11px 15px}}
-@media(max-width:400px){.topInner{width:calc(100% - 24px);font-size:.69rem;gap:6px}.topInner a svg{display:none}.navbar{width:calc(100% - 24px);gap:8px}.brand{width:79px;height:80px}.brandImage{width:114px}.quote{font-size:.74rem;padding:10px}.navLinks{left:-12px;right:-12px}}
+@media(max-width:400px){.topInner{width:calc(100% - 24px);font-size:.69rem;gap:6px}.topInner a svg{display:none}.navbar{width:calc(100% - 24px);gap:8px}.brand{width:79px;height:88px}.brandImage{top:calc(50% + 4px);width:96px}.quote{font-size:.74rem;padding:10px}.navLinks{left:-12px;right:-12px}}

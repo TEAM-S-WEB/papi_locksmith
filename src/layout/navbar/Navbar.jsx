@@ -21,7 +21,7 @@ export default function Navbar() {
   return <header className={styles.header}>
     <div className={styles.top}><div className={styles.topInner}><span>Locksmith & access control · NY / NJ</span><a href={PHONE_HREF}><FiPhone aria-hidden="true"/> {PHONE_DISPLAY}</a></div></div>
     <div className={styles.navbar}>
-      <Link href="/" aria-label="Papi Locksmith home" className={styles.brand} onClick={()=>setOpen(false)}><Image src={logo} alt="Papi Locksmith" className={styles.brandImage} sizes="(max-width: 400px) 114px, 134px" priority/></Link>
+      <Link href="/" aria-label="Papi Locksmith home" className={styles.brand} onClick={()=>setOpen(false)}><Image src={logo} alt="Papi Locksmith" className={styles.brandImage} sizes="(max-width: 400px) 96px, 116px" priority/></Link>
       <button type="button" className={styles.hamburger} onClick={()=>setOpen(v=>!v)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation">{open?<FiX/>:<FiMenu/>}</button>
       <nav id="site-navigation" aria-label="Main navigation" className={`${styles.navLinks} ${open?styles.showNavLinks:""}`} onKeyDown={e=>{if(e.key==="Escape")setOpen(false)}}>
         {links.map(([label,href])=><Link key={href} href={href} onClick={()=>setOpen(false)} aria-current={isActive(href)?"page":undefined} className={`${styles.navLink} ${isActive(href)?styles.active:""}`}>{label}</Link>)}
