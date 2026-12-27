@@ -26,7 +26,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  viewport: `width=device-width, initial-scale=1.0`,
   icons: {
     icon: `/favicon.ico`,
   },
@@ -53,8 +52,6 @@ export const metadata = {
   category: `Services`,
   publisher: BASE_DATA.siteName,
   formatDetection: { telephone: false },
-  themeColor: `#000000`,
-  manifest: `/site.webmanifest`,
   bookmarks: [`/services/door-repair`],
   verification: { google: BASE_DATA.verification_google },
   twitterCreator: `@YourTwitterHandle`,

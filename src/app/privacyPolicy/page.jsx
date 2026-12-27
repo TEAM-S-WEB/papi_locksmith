@@ -13,7 +13,7 @@ export async function generateMetadata() {
   const title = `Privacy Policy`;
   const description = `This Privacy Policy outlines how ${BASE_DATA.siteName} collects, uses, and protects your personal information when you visit our website or use our services. We are committed to ensuring your privacy and data security.`;
  
-  const canonical = absUrl("/privacy-policy");
+  const canonical = absUrl("/privacyPolicy");
 
   return {
     title,
@@ -24,8 +24,6 @@ export async function generateMetadata() {
     creator: BASE_DATA.siteName,
     publisher: BASE_DATA.siteName,
     category: "Blog",
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
     bookmarks: ["/blogs"],
     verification: { google: "06d00a2347ddddea" },
     robots: {

@@ -47,8 +47,6 @@ export const metadata = {
   category: `Services`,
   publisher: BASE_DATA.siteName,
   formatDetection: { telephone: false },
-  themeColor: `#000000`,
-  manifest: `/site.webmanifest`,
   bookmarks: [`/services/business-lockout`],
   verification: { google: BASE_DATA.verification_google },
   twitterCreator: `@YourTwitterHandle`,

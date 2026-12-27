@@ -1,103 +1,28 @@
-import React from 'react'
-import styles from './blogspage.module.css'
-import * as blogService from '@/services/blog.service.js';
-// import {MOKE_DATA} from '@/constants/BLOG.js';
-import { BASE_DATA } from "@/constants/base.js";
+import Link from "next/link";
+import * as blogService from "@/services/blog.service";
+import { pageMetadata } from "@/constants/guides";
+import { Breadcrumb, SectionHeading, ButtonLink } from "@/components/editorial/Editorial";
+import styles from "@/components/editorial/editorial.module.css";
 
-
-
+export const metadata=pageMetadata("Locksmith & Door Resources","Read guides on locksmith services, door companies, retail hardware pricing and access control.", "/blogs");
 async function getAllBlogs() {
+  if(!process.env.API)return [];
   try {
-    const blogs = await blogService.getAllBlogs();
-    return blogs.data || MOKE_DATA.BLOGS;
-  } catch (error) {
-    console.error('Failed to fetch blogs:', error);
-    return [];
-  }
+    const result=await blogService.getAllBlogs();
+    return Array.isArray(result?.data)?result.data.filter(blog=>blog?._id&&blog.isPublished!==false):[];
+  }catch(error){console.error("Failed to fetch blogs:",error.message);return [];}
 }
 
-function absUrl(path = "/") {
-  const base = BASE_DATA.URL?.replace(/\/$/, "") || "";
-  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+export default async function BlogsPage(){
+  const blogs=await getAllBlogs();
+  return <main id="main-content" className={styles.shell}><div className={styles.wrap}>
+    <Breadcrumb current="Resources"/>
+    <header className={styles.pageIntro}><p className={styles.eyebrow}>Papi Locksmith resources</p><h1 className={styles.pageTitle}>Lock, door & security guides</h1><p className={styles.lead}>Practical information to help you compare security products, local providers and installation options.</p></header>
+    <section className={styles.section}><SectionHeading title="Featured guides"/><div className={styles.grid3}>
+      <article className={styles.card}><h3>Door supply and repair companies</h3><p>Compare Papi’s recommended providers and alternatives in NJ, NY and the Philadelphia area.</p><ButtonLink href="/door-company-guide" secondary>View guide</ButtonLink></article>
+      <article className={styles.card}><h3>Home Depot retail price guide</h3><p>Review specific hardware and door product price examples before planning your budget.</p><ButtonLink href="/home-depot-prices" secondary>View prices</ButtonLink></article>
+      <article className={styles.card}><h3>Smart locks and access control</h3><p>Compare electronic entry, magnetic locks and electric door hardware.</p><ButtonLink href="/services/access-control" secondary>Explore options</ButtonLink></article>
+    </div></section>
+    {blogs.length>0&&<section className={styles.section}><SectionHeading title="More articles"/><div className={styles.grid3}>{blogs.map(blog=><article className={styles.card} key={blog._id}><h3>{blog.title}</h3>{blog.date&&<p className={styles.note}>{new Date(blog.date).toLocaleDateString("en-US")}</p>}<p>{blog.subtitle||blog.article?.[0]?.slice(0,180)||""}</p><Link className={styles.textLink} href={`/blogs/${encodeURIComponent(blog._id)}`}>Read article</Link></article>)}</div></section>}
+  </div></main>;
 }
-
-// הפונקציה הדינמית
-export async function generateMetadata() {
-  const title = `Blogs`;
-  const description = BASE_DATA.page_blogs.description
-  const canonical = absUrl("/blogs");
-
-  return {
-    title,
-    description,
-    alternates: { canonical },
-    keywords: BASE_DATA.page_blogs.keywords,
-    authors: [{ name: BASE_DATA.siteName }],
-    creator: BASE_DATA.siteName,
-    publisher: BASE_DATA.siteName,
-    category: "Blog",
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
-    bookmarks: ["/blogs"],
-    verification: { google: BASE_DATA.verification_google },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      siteName: BASE_DATA.siteName,
-      type: "website",
-      images: [
-        {
-          url: absUrl(BASE_DATA.page_blogs.img),
-          alt: BASE_DATA.page_blogs.alt,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [absUrl("/images/blog-twitter.jpg")],
-      creator: "@YourTwitterHandle",
-      site: "@YourTwitterHandle",
-    },
-    metadataBase: new URL(BASE_DATA.URL),
-  };
-}
-
-const page = async () => {
-  const blogs = await getAllBlogs();
-
-  
-  return (
-    <div className={styles.container}>
-      <h1 className={styles.header}>Blogs</h1>
-      <ul className={styles.blogList}>
-        {blogs?.map(blog => (
-          <li key={blog._id} className={styles.blogCard}>
-            <h2 className={styles.title}>{blog.title}</h2>
-            <div className={styles.meta}>
-              {blog.author && <span> {blog.author}</span>}
-              {blog.date && <span> | {"10/16/2025"}</span>}
-            </div>
-            <div className={styles.summary}>{ blog.article?.[0] || "No content available"}</div>
-            <a href={`/blogs/${blog._id}`} className={styles.readMore}>read more</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-export default page

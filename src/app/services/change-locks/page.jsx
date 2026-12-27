@@ -29,7 +29,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  viewport: `width=device-width, initial-scale=1.0`,
   icons: {
     icon: `/favicon.ico`,
   },
@@ -51,13 +50,11 @@ export const metadata = {
     description: `Professional lock changing solutions to enhance your security. Fast, reliable, and trusted locksmith services for homes and businesses.`,
   },
   alternates: {
-    canonical: `http://www.serviceofamerica.co/services/change-locks`,
+    canonical: `/services/change-locks`,
   },
   category: `Services`,
   publisher: BASE_DATA.siteName,
   formatDetection: { telephone: false },
-  themeColor: `#000000`,
-  manifest: `/site.webmanifest`,
   bookmarks: [`/services/change-locks`],
   verification: { google: `06d00a2347ddddea` },
   twitterCreator: `@YourTwitterHandle`,

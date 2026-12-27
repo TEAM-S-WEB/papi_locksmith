@@ -1,12 +1,4 @@
-import { BASE_DATA } from "@/constants/base"
-
+import { SITE_URL } from "@/constants/guides";
 export default function robots() {
-     return {
-      rules: {
-        userAgent: '*',
-        allow: '/',
-        disallow: '/private/',
-      },
-      sitemap: `${BASE_DATA.URL}/sitemap.xml`,
-    }
+  return { rules: { userAgent:"*", allow:"/",disallow:"/private/" }, sitemap:SITE_URL+"/sitemap.xml" };
 }

@@ -7,6 +7,21 @@ import { BASE_DATA } from "@/constants/base";
 
 const serviceLinks = [
   {
+    href: "/services/access-control",
+    title: "Smart, Magnetic & Electric Locks",
+    description: "Residential and commercial access-control hardware and upgrade guidance.",
+  },
+  {
+    href: "/door-company-guide",
+    title: "Regional Door Company Guide",
+    description: "Compare door supply and repair providers in NJ, NY and the Philadelphia area.",
+  },
+  {
+    href: "/home-depot-prices",
+    title: "Home Depot Price Guide",
+    description: "Compare retail materials and hardware prices before requesting an installation quote.",
+  },
+  {
     href: "/services/door",
     title: "Door Service",
     description: "Expert solutions for all your door needs.",
@@ -53,7 +68,7 @@ const serviceLinks = [
   },
 
   {
-    href: "/services/emergency-car-locksmith",
+    href: "/services/emergency-car-lockout",
     title: "Emergency Car Locksmith Service",
     description: "24/7 emergency locksmith services for your car.",
   },
@@ -90,8 +105,6 @@ export async function generateMetadata() {
     creator: BASE_DATA.siteName,
     publisher: BASE_DATA.siteName,
     category: "Services",
-    themeColor: "#000000",
-    manifest: "/site.webmanifest",
     bookmarks: ["/blogs"],
     verification: { google:  BASE_DATA.verification_google},
     robots: {

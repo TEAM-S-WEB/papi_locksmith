@@ -12,6 +12,7 @@ export const SendingDetails = async (val) => {
                 val
             ),
         });
+        if (!res.ok) throw new Error("Contact request failed");
         const data = await res.json();
         return data;
     } catch (error) {

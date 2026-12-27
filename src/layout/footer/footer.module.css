@@ -1,35 +1,14 @@
-.footer {
-    background: var(--footer_background);
-    color: var(--footer_color);
-    padding: 2rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
-.footerLinks {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 1rem;
-}
-
-.footerLink {
-    color: var(--footer_link_color);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    transition: background 0.2s, color 0.2s;
-}
-
-.footerLink:hover,
-.footerLink:focus {
-    background: var(--footer_link_hover_background);
-    color: var(--footer_link_hover_color);
-}
-
-.footerCopyright {
-    font-size: 0.9rem;
-    color: var(--footer_copyright_color);
-}
+.footer{background:#0e3028;color:#e6efe7;padding:45px 0 20px;font-family:Arial,Helvetica,sans-serif}
+.inner{width:min(1180px,calc(100% - 64px));margin:auto;display:grid;grid-template-columns:1.45fr 1fr 1fr .75fr;gap:30px}
+.inner h2{font-size:.92rem;color:white;margin-bottom:14px}
+.inner a:not(.brand){display:block;font-size:.86rem;color:#c3d6c8;margin-bottom:10px;line-height:1.4}
+.inner a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{display:flex;align-items:center;gap:10px;color:white;margin-bottom:16px}
+.brand span{display:grid;place-items:center;background:#217257;width:38px;height:38px;border-radius:7px;font-size:1.35rem}
+.brand strong,.brand small{display:block;line-height:1}
+.brand strong{font-size:1.5rem;letter-spacing:.08em}.brand small{font-size:.65rem;letter-spacing:.15em;font-weight:700;margin-top:5px}
+.brandColumn p{color:#c3d6c8;font-size:.87rem;max-width:290px;line-height:1.6;margin-bottom:15px}
+.phone{display:inline-flex!important;align-items:center;gap:8px;color:white!important;font-weight:700}
+.bottom{width:min(1180px,calc(100% - 64px));margin:30px auto 0;padding-top:18px;border-top:1px solid #3a5348;font-size:.78rem;color:#c3d6c8}
+@media(max-width:850px){.inner,.bottom{width:calc(100% - 36px)}.inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.inner{grid-template-columns:1fr 1fr;gap:24px 12px}.brandColumn{grid-column:1/-1}}

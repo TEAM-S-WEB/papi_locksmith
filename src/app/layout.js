@@ -1,156 +1,34 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/layout/navbar/Navbar";
 import Footer from "@/layout/footer/Footer";
 import { BASE_DATA } from "@/constants/base";
+import { SITE_URL, PHONE_DISPLAY } from "@/constants/guides";
+import { JsonLd } from "@/components/editorial/Editorial";
 import "./globals.css";
 import Script from "next/script";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata = {
-  title: {
-    default: BASE_DATA.siteName,
-    template: `%s || ${BASE_DATA.siteName}`,
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: BASE_DATA.siteName, template: "%s | Papi Locksmith" },
   description: BASE_DATA.description_global,
-  icons: {
-    icon: "/favicon.ico",
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-  },
-  manifest: "/site.webmanifest",
-  themeColor: "#ffffff",
-  openGraph: {
-    title: {
-      default: BASE_DATA.siteName,
-      template: `%s || ${BASE_DATA.siteName}`,
-    },
-    description:
-      "Trusted locksmith and door repair company serving NY & NJ with excellence and speed.",
-    siteTitle: {
-      default: BASE_DATA.siteName,
-      template: `%s || ${BASE_DATA.siteName}`,
-    },
-    title: {
-      default: BASE_DATA.siteName,
-      template: `%s || ${BASE_DATA.siteName}`,
-    },
-    description: BASE_DATA.description_global,
-    url: BASE_DATA.URL,
-    siteName: BASE_DATA.siteName,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 800,
-        height: 600,
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${BASE_DATA.siteName}`,
-    description: BASE_DATA.description_global,
-    images: ["/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  verification: {
-    google: BASE_DATA.verification_google,
-    yandex: "your-yandex-verification-code",
-  },
-  category: "Home Services",
-  keywords: [
-    "locksmith",
-    "door repair",
-    "emergency locksmith",
-    "lock replacement",
-    "24/7 locksmith",
-    "door installation",
-    "security locks",
-    "New York locksmith",
-    "New Jersey locksmith",
-    BASE_DATA.siteName,
-  ],
-  authors: [{ name: BASE_DATA.siteName, url: BASE_DATA.URL }],
-  creator: BASE_DATA.siteName,
+  icons: { icon: "/favicon.ico" },
+  openGraph: { title: BASE_DATA.siteName, description: BASE_DATA.description_global, siteName: BASE_DATA.siteName, locale:"en_US",type:"website" },
+  twitter: { card: "summary", title: BASE_DATA.siteName, description: BASE_DATA.description_global },
+  robots: { index:true,follow:true,googleBot:{index:true,follow:true,"max-video-preview":-1,"max-image-preview":"large","max-snippet":-1} },
+  verification: { google: BASE_DATA.verification_google },
+  authors: [{name:BASE_DATA.siteName,url:SITE_URL}],
   publisher: BASE_DATA.siteName,
-  formatDetection: {
-    email: true,
-    address: false,
-    telephone: true,
-  },
-  colorScheme: "light",
-  verificationTokens: {
-    google: BASE_DATA.verification_google,
-    yandex: "your-yandex-verification-code",
-  },
-  appleWebApp: {
-    title: {
-      default: BASE_DATA.siteName,
-      template: `%s || ${BASE_DATA.siteName}`,
-    },
-    statusBarStyle: "default",
-  },
-  mobileWebApp: {
-    title: {
-      default: BASE_DATA.siteName,
-      template: `%s || ${BASE_DATA.siteName}`,
-    },
-    themeColor: "#ffffff",
-  },
-  bookmarks: [
-    {
-      title: {
-        default: BASE_DATA.siteName,
-        template: `%s || ${BASE_DATA.siteName}`,
-      },
-      url: BASE_DATA.URL,
-    },
-  ],
+  category:"Home Services",
 };
+export const viewport = { width:"device-width", initialScale:1, themeColor:"#103b30",colorScheme:"light" };
 
-export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Navbar />
-        {children}
-        <Footer />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-FG1YRFKX6D"
-          strategy="afterInteractive"
-        />
-
-        <Script id="ga4-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-FG1YRFKX6D');
-          `}
-        </Script>
-      </body>
-    </html>
-  );
+export default function RootLayout({children}){
+  return <html lang="en"><body>
+    <JsonLd data={{"@context":"https://schema.org","@graph":[
+      {"@type":"Organization","@id":SITE_URL+"#organization",name:BASE_DATA.siteName,url:SITE_URL,telephone:PHONE_DISPLAY,areaServed:[{"@type":"State",name:"New Jersey"},{"@type":"State",name:"New York"}]},
+      {"@type":"WebSite","@id":SITE_URL+"#website",url:SITE_URL,name:BASE_DATA.siteName,publisher:{"@id":SITE_URL+"#organization"},inLanguage:"en-US"}
+    ]}}/>
+    <Navbar/>{children}<Footer/>
+    <Script src="https://www.googletagmanager.com/gtag/js?id=G-FG1YRFKX6D" strategy="afterInteractive"/>
+    <Script id="ga4-init" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);} gtag('js',new Date()); gtag('config','G-FG1YRFKX6D');`}</Script>
+  </body></html>;
 }
